@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>طاريك: أغنية باسم اللي تحبه</title>
-<meta name="description" content="أغنية مخصصة بالاسم للتخرج والمواليد والحب.">
+<meta name="description" content="أغنية مخصصة بالاسم للتخرج والمواليد والزواج وكل مناسبة.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@ const CONFIG = {
     { id: 'rush',  name: 'تسليم مستعجل',  note: 'توصلك خلال 16 ساعة بدل 48',     price: 39, delivery: 'خلال 16 ساعة' },
   ],
   // حط ملفات العينات في مجلد samples واكتب المسار، مثل: 'samples/grad.mp3'. الفاضي ما يظهر.
-  samples: { grad: 'samples/grad.mp3', baby: '', love: '' },
+  samples: { grad: 'samples/grad.mp3', baby: '', wedding: '', love: '', birthday: '', gift: '' },
 };
 /* ====================================== */
 </script>
@@ -34,7 +34,7 @@ const CONFIG = {
   --tape:#3a4a47; --ink:#14211f; --muted:#50615d; --bg:#e4ebe9; --card:#fff; --line:#bccac6; --sun:#f2b233;
   --hand:"Aref Ruqaa",serif; --ui:"Readex Pro",system-ui,sans-serif;
 }
-[data-occ=grad]{--tape:#1f4e8c} [data-occ=baby]{--tape:#0b6f6a} [data-occ=love]{--tape:#9c2743}
+[data-occ=grad]{--tape:#1f4e8c} [data-occ=baby]{--tape:#0b6f6a} [data-occ=wedding]{--tape:#8a5a12} [data-occ=love]{--tape:#9c2743} [data-occ=birthday]{--tape:#b4481e} [data-occ=gift]{--tape:#2f3e3b}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--ui);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
@@ -46,6 +46,8 @@ h1:focus{outline:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;width:100%;max-width:980px;margin:0 auto;min-height:60px}
 .brand{font-weight:600}
 .count{color:var(--muted);font-size:14px}
+.occs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.occs .spine{margin:0;min-width:0}
 .sub.hear{margin:22px 0 0}
 .back[hidden]{display:block!important;visibility:hidden}
 .back{border:0;background:none;padding:8px 4px;color:var(--muted);min-height:44px}
@@ -140,8 +142,14 @@ const OCC = {
              ideas: ['وش تخصصه ومن أي جامعة؟', 'موقف صعب مر فيه وعدّاه', 'مين أكثر أحد فرح له؟'] },
   baby:    { label: 'مولود جديد', note: 'أول أغنية في حياته', color: '#0b6f6a', who: { m: 'ولد', f: 'بنت' },
              ideas: ['أسماء الأم والأب', 'على مين سمّيتوه؟', 'وش تتمنون له؟'] },
+  wedding: { label: 'زواج', note: 'باسم المعرس والعروس', color: '#8a5a12',
+             ideas: ['اسم العائلتين', 'متى الزواج؟', 'أحد تبون نذكره، مثل الأم أو الأب؟'] },
   love:    { label: 'حب', note: 'لشخص غالي عليك', color: '#9c2743', who: { m: 'له', f: 'لها' },
              ideas: ['كيف بدت قصتكم؟', 'أكثر صفة تحبها فيه', 'موقف ما تنسونه'] },
+  birthday: { label: 'عيد ميلاد', note: 'باسم صاحب اليوم', color: '#b4481e', who: { m: 'له', f: 'لها' },
+             ideas: ['كم بيصير عمره؟', 'وش أكثر شي يحبه؟', 'ذكرى حلوة بينكم'] },
+  gift:    { label: 'إهداء', note: 'لأمك، أبوك، أو صديقك', color: '#2f3e3b', who: { m: 'له', f: 'لها' },
+             ideas: ['وش يقرب لك؟', 'شي سواه لك وما تنساه', 'وش تبي تقول له؟'] },
 };
 const STYLE = {
   music: { label: 'مع موسيقى', note: 'أغنية كاملة' },
@@ -150,13 +158,13 @@ const STYLE = {
 const STEPS = ['occ', 'name', 'style', 'story', 'extras', 'review'];
 const KEY = 'song-quiz';
 
-let a = { occ: '', who: '', name: '', style: '', story: '', extras: [], buyer: '' };
+let a = { occ: '', who: '', name: '', name2: '', style: '', story: '', extras: [], buyer: '' };
 try { Object.assign(a, JSON.parse(sessionStorage.getItem(KEY))); } catch {}
 if (!OCC[a.occ]) a.occ = '';
 let i = 0;
 
 const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch {} };
-const title = () => a.name.trim();
+const title = () => a.occ === 'wedding' ? [a.name, a.name2].map(s => s.trim()).filter(Boolean).join(' و') : a.name.trim();
 const picked = () => CONFIG.extras.filter(x => a.extras.includes(x.id));
 const delivery = () => picked().find(x => x.delivery)?.delivery || CONFIG.delivery;
 const arrives = () => new Date(Date.now() + parseInt(delivery().match(/\d+/)) * 36e5)
@@ -167,8 +175,9 @@ const total = () => picked().reduce((s, x) => s + x.price, CONFIG.basePrice);
 function problem(step) {
   if (step === 'occ' && !a.occ) return 'اختر المناسبة.';
   if (step === 'name') {
-    if (!a.name.trim()) return 'اكتب الاسم.';
-    if (!a.who) return `حدد: ${OCC[a.occ].who.m} أو ${OCC[a.occ].who.f}.`;
+    if (!a.name.trim()) return a.occ === 'wedding' ? 'اكتب اسم المعرس.' : 'اكتب الاسم.';
+    if (a.occ === 'wedding' && !a.name2.trim()) return 'اكتب اسم العروس.';
+    if (OCC[a.occ].who && !a.who) return `حدد: ${OCC[a.occ].who.m} أو ${OCC[a.occ].who.f}.`;
   }
   if (step === 'style' && !a.style) return 'اختر شكل الأغنية.';
   if (step === 'review' && !a.buyer.trim()) return 'اكتب اسمك.';
@@ -188,12 +197,14 @@ const sample = () => CONFIG.samples[a.occ]
 
 const VIEW = {
   occ: () => head('أغنية باسم اللي تحبه. وش المناسبة؟', `كلمات ولحن وغناء بالاسم، بـ${CONFIG.basePrice} ريال.`)
-    + `<div class="list">${Object.entries(OCC).map(([k, o]) => opt('occ', k, o, a.occ === k, 'big')).join('')}</div>`,
+    + `<div class="list occs">${Object.entries(OCC).map(([k, o]) => opt('occ', k, o, a.occ === k, 'big')).join('')}</div>`,
 
   name() {
-    return head('وش الاسم اللي نغنّيه؟', 'اكتبه مثل ما تنطقونه، وحط التشكيل لو فيه لبس.')
-      + field('name', 'الاسم', 'autocomplete="off"')
-      + `<div class="two">${Object.entries(OCC[a.occ].who).map(([k, l]) => opt('who', k, { label: l }, a.who === k)).join('')}</div>`
+    const o = OCC[a.occ];
+    return head(o.who ? 'وش الاسم اللي نغنّيه؟' : 'وش أسماء العرسان؟', 'اكتبه مثل ما تنطقونه، وحط التشكيل لو فيه لبس.')
+      + (o.who ? field('name', 'الاسم', 'autocomplete="off"')
+          + `<div class="two">${Object.entries(o.who).map(([k, l]) => opt('who', k, { label: l }, a.who === k)).join('')}</div>`
+        : field('name', 'اسم المعرس', 'autocomplete="off"') + field('name2', 'اسم العروس', 'autocomplete="off"'))
       + sample();
   },
 
@@ -219,7 +230,7 @@ function label() {
   const s = STEPS[i], t = title();
   if (s === 'review') return 'أرسل الطلب على واتساب';
   if (s === 'story' && !a.story.trim()) return 'تخطّي';
-  if (s === 'name' && a.name.trim()) return `سجّل اسم ${t}`;
+  if (s === 'name' && a.name.trim()) return a.occ === 'wedding' ? 'سجّل الاسمين' : `سجّل اسم ${a.name.trim()}`;
   if (s === 'extras') return 'شف طلبك';
   return 'التالي';
 }
@@ -253,7 +264,7 @@ function render(focus) {
 function message() {
   return [`السلام عليكم، أبي أطلب أغنية من ${CONFIG.brand}`, '',
     `المناسبة: ${OCC[a.occ].label}`,
-    `الاسم: ${title()} (${OCC[a.occ].who[a.who]})`,
+    `الاسم: ${title()}${OCC[a.occ].who ? ` (${OCC[a.occ].who[a.who]})` : ''}`,
     `الشكل: ${STYLE[a.style].label}`,
     a.story.trim() && `التفاصيل: ${a.story.trim()}`,
     picked().length && `الإضافات: ${picked().map(x => x.name).join('، ')}`,
