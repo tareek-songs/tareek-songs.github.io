@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>طاريك: أغنية باسم اللي تحبه</title>
 <meta name="description" content="أغنية مخصصة بالاسم للتخرج والمواليد والزواج وكل مناسبة.">
+<meta property="og:title" content="طاريك: أغنية باسم اللي تحبه">
+<meta property="og:description" content="أغنية كاملة بالاسم والقصة، لكل مناسباتك.">
+<meta property="og:image" content="https://tareek-songs.github.io/og.png">
+<meta property="og:url" content="https://tareek-songs.github.io/">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +28,8 @@ const CONFIG = {
     { id: 'lyric', name: 'فيديو كلمات',   note: 'الكلمات تمشي مع الأغنية',      price: 29 },
     { id: 'rush',  name: 'تسليم مستعجل',  note: 'توصلك خلال 16 ساعة بدل 48',     price: 39, delivery: 'خلال 16 ساعة' },
   ],
+  // عرض خاص يظهر لمن يفتح الرابط وفي آخره ?vip فقط، وينتهي لحاله بعد التاريخ. الخصم على السعر المعلن فوق.
+  offer: { key: 'vip', name: 'عرض الافتتاح', price: 99, free: 'cover', until: '2026-12-31', untilText: '31 ديسمبر' },
   // حط ملفات العينات في مجلد samples واكتب المسار، مثل: 'samples/grad.mp3'. الفاضي ما يظهر.
   samples: { grad: 'samples/grad.mp3', baby: '', wedding: '', love: '', birthday: '', gift: '' },
 };
@@ -92,6 +99,15 @@ audio{width:100%;margin-top:8px}
 .bill div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .bill div:last-child{border:0;font-weight:600;font-size:19px}
 .bill dt,.bill dd{margin:0}.bill dd{white-space:nowrap}
+.deal{background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font-weight:500;line-height:1.6}
+.deal b{color:var(--sun)} .deal s{opacity:.75}
+.was{display:inline-block;color:var(--muted);font-weight:400;margin-inline-end:10px}
+.when{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:8px;margin:0 0 16px;font-size:15px;text-align:center}
+.when span{border-top:3px dashed var(--line)} .when b{display:block;font-weight:600}
+.sure{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:6px;background:var(--card)}
+.sure li{padding:12px 6px;text-align:center;font-size:14px;line-height:1.5;font-weight:500} .sure li+li{border-inline-start:1.5px solid var(--line)}
+.sure li::before{content:"✓";display:block;color:#0b6f6a;font-weight:600;font-size:18px;line-height:1.3}
+.go small{display:block;font-weight:400;font-size:13px;line-height:1.4}
 .facts{margin:0;color:var(--muted);font-size:15px}
 
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
@@ -150,6 +166,7 @@ audio{width:100%;margin-top:8px}
 </head>
 <body>
 <div class="test" id="test" hidden>نسخة تجربة: أضف رقم واتسابك في CONFIG</div>
+<div class="deal" id="deal" hidden></div>
 <header class="top"><span class="brand" id="brand"></span><span class="count" id="count"></span><button class="back" id="back" type="button">رجوع</button></header>
 
 <main>
@@ -223,11 +240,19 @@ let i = 0;
 
 const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch {} };
 const title = () => a.occ === 'wedding' ? [a.name, a.name2].map(s => s.trim()).filter(Boolean).join(' و') : a.name.trim();
+const deal = (() => {
+  const o = CONFIG.offer; if (!o || new Date() > new Date(o.until + 'T23:59:59+03:00')) return null;
+  try { if (new URLSearchParams(location.search).has(o.key)) sessionStorage.setItem('offer', o.key); return sessionStorage.getItem('offer') === o.key ? o : null; }
+  catch { return new URLSearchParams(location.search).has(o.key) ? o : null; }
+})();
+const base = () => deal ? deal.price : CONFIG.basePrice;
+const cost = x => deal?.free === x.id ? 0 : x.price;
+if (deal && !a.extras.includes(deal.free)) a.extras.push(deal.free);
 const picked = () => CONFIG.extras.filter(x => a.extras.includes(x.id));
 const delivery = () => picked().find(x => x.delivery)?.delivery || CONFIG.delivery;
 const arrives = () => new Date(Date.now() + parseInt(delivery().match(/\d+/)) * 36e5)
   .toLocaleString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', hour: 'numeric' });
-const total = () => picked().reduce((s, x) => s + x.price, CONFIG.basePrice);
+const total = () => picked().reduce((s, x) => s + cost(x), base());
 
 /* يرجع نص الخطأ، أو فاضي إذا الخطوة مكتملة */
 function problem(step) {
@@ -245,7 +270,7 @@ function problem(step) {
 const opt = (group, val, o, on, cls = '') =>
   `<button type="button" class="spine ${cls}" data-g="${group}" data-v="${val}" aria-pressed="${on}" ${o.color ? `style="--c:${o.color}"` : ''}>
     <span><b>${esc(o.label || o.name)}</b>${o.note ? `<small>${esc(o.note)}</small>` : ''}</span>
-    <span class="end">${o.price ? `+${o.price} ريال` : ''}</span></button>`;
+    <span class="end">${!o.price ? '' : group === 'extras' && !cost(o) ? 'هدية' : `+${o.price} ريال`}</span></button>`;
 const field = (id, label, attrs = '') =>
   `<div class="field"><label for="${id}">${label}</label><input id="${id}" data-k="${id}" value="${esc(a[id])}" maxlength="30" ${attrs}></div>`;
 const head = (h, s) => `<h1 tabindex="-1">${esc(h)}</h1><p class="sub">${esc(s)}</p>`;
@@ -254,11 +279,11 @@ const sample = () => CONFIG.samples[a.occ]
   ? `<p class="sub hear">اسمع عينة ${OCC[a.occ].label}</p><audio controls preload="none" src="${esc(CONFIG.samples[a.occ])}"></audio>` : '';
 
 const VIEW = {
-  start: () => head('لمين نغنّي؟', `أغنية كاملة بالاسم والقصة، من ${CONFIG.basePrice} ريال.`)
+  start: () => head('لمين نغنّي؟', `أغنية كاملة بالاسم والقصة، من ${base()} ريال.`)
     + `<div class="who">${Object.entries(WHO).map(([k, o]) => `<button type="button" data-g="who" data-v="${k}" aria-pressed="${a.who === k}">${o.art}<b>${o.label}</b></button>`).join('')}</div>`
     + (CONFIG.samples.grad ? '<button type="button" class="listen" id="listen"><i></i><span>اسمع أغنية ريما</span></button>' : ''),
 
-  occ: () => head('وش المناسبة؟', `كلمات ولحن وغناء بالاسم، بـ${CONFIG.basePrice} ريال.`)
+  occ: () => head('وش المناسبة؟', `كلمات ولحن وغناء بالاسم، بـ${base()} ريال.`)
     + `<div class="list occs">${Object.entries(OCC).filter(([k]) => k !== 'wedding').map(([k, o]) => opt('occ', k, o, a.occ === k, 'big')).join('')}</div>`,
 
   name() {
@@ -279,17 +304,19 @@ const VIEW = {
   extras: () => head('تبي تزيد شي على الأغنية؟', 'كلها اختيارية، وتقدر تكمل بدونها.')
     + `<div class="list">${CONFIG.extras.map(x => opt('extras', x.id, x, a.extras.includes(x.id))).join('')}</div>`,
 
-  review: () => head(`طلبك: أغنية ${title()}`, `${OCC[a.occ].label}، ${STYLE[a.style].label}.`)
-    + `<dl class="bill"><div><dt>الأغنية</dt><dd>${CONFIG.basePrice} ريال</dd></div>
-       ${picked().map(x => `<div><dt>${esc(x.name)}</dt><dd>${x.price} ريال</dd></div>`).join('')}
+  review: () => head(`أغنية ${title()} جاهزة للطلب`, `${OCC[a.occ].label}، ${STYLE[a.style].label}.`)
+    + `<dl class="bill"><div><dt>أغنية ${esc(title())}</dt><dd>${deal ? `<s class="was">${CONFIG.basePrice}</s>` : ''}${base()} ريال</dd></div>
+       ${picked().map(x => `<div><dt>${esc(x.name)}</dt><dd>${cost(x) ? `${x.price} ريال` : `<s class="was">${x.price}</s>هدية`}</dd></div>`).join('')}
        <div><dt>المجموع</dt><dd>${total()} ريال</dd></div></dl>`
+    + `<div class="when" id="when"><div><b>الحين</b>تدفع</div><span></span><div><b>${delivery().replace('خلال ', '')}</b>نجهزها</div><span></span><div><b>${arrives()}</b>توصلك قبل</div></div>
+       <ul class="sure"><li>نعيدها لك إذا غلطنا في الاسم</li><li>توصلك على واتساب</li><li>ملف صوتي يبقى معك</li></ul>`
     + field('buyer', 'اسمك أنت', 'autocomplete="given-name"')
-    + `<p class="facts">نجهزها ${esc(delivery())} من الدفع. لو دفعت الحين، توصلك قبل ${arrives()}. ${esc(CONFIG.promise)}</p>`,
+    + `<p class="facts">الدفع بتحويل بنكي بعد ما نأكد طلبك على واتساب.</p>`,
 };
 
 function label() {
   const s = STEPS[i], t = title();
-  if (s === 'review') return 'أرسل الطلب على واتساب';
+  if (s === 'review') return `أرسل طلب أغنية ${t}`;
   if (s === 'story' && !a.story.trim()) return 'تخطّي';
   if (s === 'name' && a.name.trim()) return a.occ === 'wedding' ? 'سجّل الاسمين' : `سجّل اسم ${a.name.trim()}`;
   if (s === 'extras') return 'شف طلبك';
@@ -339,6 +366,7 @@ function cassette() {
   $('w2').setAttribute('r', 16 + 28 * p);
   document.querySelectorAll('.reel').forEach(r => r.style.transform = `rotate(${-i * 150}deg)`);
   $('go').textContent = label();
+  if (STEPS[i] === 'review') $('go').insertAdjacentHTML('beforeend', '<small>يفتح واتساب وطلبك مكتوب جاهز</small>');
 }
 
 function render(focus) {
@@ -364,9 +392,10 @@ function message() {
     `الاسم: ${title()}${OCC[a.occ].who ? ` (${OCC[a.occ].who[a.who]})` : ''}`,
     `الشكل: ${STYLE[a.style].label}`,
     a.story.trim() && `التفاصيل: ${a.story.trim()}`,
-    picked().length && `الإضافات: ${picked().map(x => x.name).join('، ')}`,
+    picked().length && `الإضافات: ${picked().map(x => x.name + (cost(x) ? '' : ' (هدية)')).join('، ')}`,
+    deal && `العرض: ${deal.name}، ${deal.price} بدل ${CONFIG.basePrice} ريال`,
     `التسليم: ${delivery()} من الدفع`,
-    `المجموع: ${total()} ريال`, '', `اسمي: ${a.buyer.trim()}`].filter(l => l !== false && l !== 0).join('\n');
+    `المجموع: ${total()} ريال`, '', `اسمي: ${a.buyer.trim()}`].filter(l => l !== false && l !== 0 && l !== null).join('\n');
 }
 
 function next() {
@@ -411,6 +440,7 @@ $('ribbon').innerHTML = [...LINES, ...LINES, ...LINES, ...LINES].map(x => `<span
 $('howWhen').textContent = `توصلك على واتساب ${CONFIG.delivery} من الدفع.`;
 $('howPromise').textContent = CONFIG.promise;
 $('test').hidden = !!CONFIG.whatsapp;
+if (deal) { $('deal').hidden = false; $('deal').innerHTML = `${deal.name}: <b>${deal.price} ريال</b> بدل <s>${CONFIG.basePrice}</s>، ومعها غلاف بالاسم هدية. لين ${deal.untilText}`; }
 i = history.state?.i || 0;
 render();
 </script>
