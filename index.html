@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طاريك: أغنية باسم اللي تحبه</title>
+<meta name="description" content="أغنية مخصصة بالاسم للتخرج والمواليد والزواج.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* ============ عدّل هنا فقط ============ */
+const CONFIG = {
+  brand: 'طاريك',
+  whatsapp: '966500694352',              // رقمك بمفتاح الدولة بدون + مثل: 9665XXXXXXXX
+  basePrice: 119,
+  delivery: 'خلال 48 ساعة',
+  promise: 'إذا غلطنا في نطق الاسم، نعيدها لك مجانًا.',
+  extras: [
+    { id: 'cover', name: 'غلاف بالاسم',   note: 'صورة مربعة ترسلها مع الأغنية', price: 15 },
+    { id: 'lyric', name: 'فيديو كلمات',   note: 'الكلمات تمشي مع الأغنية',      price: 29 },
+    { id: 'rush',  name: 'تسليم مستعجل',  note: 'توصلك خلال 16 ساعة بدل 48',     price: 39, delivery: 'خلال 16 ساعة' },
+  ],
+  // حط ملفات العينات في مجلد samples واكتب المسار، مثل: 'samples/grad.mp3'. الفاضي ما يظهر.
+  samples: { grad: 'samples/grad.mp3', baby: '', wedding: '' },
+};
+/* ====================================== */
+</script>
+
+<style>
+:root{
+  --tape:#3a4a47; --ink:#14211f; --muted:#50615d; --bg:#e4ebe9; --card:#fff; --line:#bccac6; --sun:#f2b233;
+  --hand:"Aref Ruqaa",serif; --ui:"Readex Pro",system-ui,sans-serif;
+}
+[data-occ=grad]{--tape:#1f4e8c} [data-occ=baby]{--tape:#0b6f6a} [data-occ=wedding]{--tape:#9c2743}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--ui);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1:focus{outline:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;width:100%;max-width:980px;margin:0 auto;min-height:60px}
+.brand{font-weight:600}
+.count{color:var(--muted);font-size:14px}
+.sub.hear{margin:22px 0 0}
+.back[hidden]{display:block!important;visibility:hidden}
+.back{border:0;background:none;padding:8px 4px;color:var(--muted);min-height:44px}
+.test{background:var(--sun);text-align:center;font-size:14px;padding:6px 16px}
+
+main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:0 16px 24px;display:grid;gap:18px;align-content:start}
+.cassette{width:min(100%,270px);margin:0 auto;display:block}
+.cassette .shell,.cassette .foot{transition:fill .4s}
+.shell{fill:var(--tape)} .foot{fill:#000;opacity:.2}
+.reel{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.wound{transition:r .9s cubic-bezier(.3,.7,.2,1)}
+.hand{font-family:var(--hand);font-weight:700;fill:var(--ink)}
+
+h1{font-size:24px;line-height:1.45;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.sub{margin:0 0 16px;color:var(--muted)}
+.list{display:grid;gap:10px}
+
+/* الخيارات على شكل كعب الشريط في الرف */
+.spine{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:14px;width:100%;min-height:68px;padding:0 0 0 16px;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
+.spine::before{content:"";align-self:stretch;background:var(--c,var(--tape))}
+.spine b{display:block;font-weight:600;line-height:1.5}
+.spine small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.spine>span{padding:9px 0}
+.spine .end{font-weight:600;white-space:nowrap}
+.spine.big b{font:700 25px/1.5 var(--hand)}
+.spine[aria-pressed=true]{border-color:var(--c,var(--tape));box-shadow:inset 0 0 0 1.5px var(--c,var(--tape))}
+.spine[aria-pressed=true] .end::before{content:"✓ "}
+@media(hover:hover){.spine:hover{border-color:var(--c,var(--tape))}}
+
+label{display:block;font-weight:500;margin:0 0 6px}
+.field{margin-bottom:16px}
+input,textarea{width:100%;background:var(--card);border:1.5px solid #84958f;border-radius:6px;padding:12px 14px;font-size:17px}
+textarea{min-height:140px;resize:vertical;line-height:1.8}
+.err{color:#a3172c;margin:6px 0 0;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.two .spine{min-height:52px}
+.ideas{margin:0 0 12px;padding:0 18px 0 0;color:var(--muted);font-size:15px}
+audio{width:100%;margin-top:8px}
+.go{overflow:hidden;text-overflow:ellipsis}
+
+.bill{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:4px 16px;margin:0 0 16px}
+.bill div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bill div:last-child{border:0;font-weight:600;font-size:19px}
+.bill dt,.bill dd{margin:0}.bill dd{white-space:nowrap}
+.facts{margin:0;color:var(--muted);font-size:15px}
+
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar>div{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.sum{white-space:nowrap;line-height:1.3}.sum small{display:block;color:var(--muted);font-size:13px}.sum b{font-size:20px;font-weight:600}
+.go{flex:1;min-height:54px;border:0;border-radius:6px;background:var(--tape);color:#fff;font-weight:600;font-size:17px;padding:8px 16px}
+[hidden]{display:none!important}
+
+@media(min-width:820px){
+  main{grid-template-columns:400px 1fr;gap:64px;padding-top:40px}
+  .cassette{width:100%;position:sticky;top:40px}
+  h1{font-size:30px}
+  .go{flex:0 1 320px;margin-inline-start:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="test" id="test" hidden>نسخة تجربة: أضف رقم واتسابك في CONFIG</div>
+<header class="top"><span class="brand" id="brand"></span><span class="count" id="count"></span><button class="back" id="back" type="button">رجوع</button></header>
+
+<main>
+  <svg class="cassette" viewBox="0 0 320 204" role="img" aria-label="شريط كاسيت مكتوب عليه الاسم">
+    <rect class="shell" width="320" height="204" rx="14"/>
+    <rect x="20" y="16" width="280" height="132" rx="7" fill="#fff"/>
+    <rect x="20" y="78" width="280" height="10" fill="#f2b233"/>
+    <path d="M36 66H284" stroke="#bccac6"/>
+    <text class="hand" id="tName" x="160" y="56" text-anchor="middle" direction="rtl" font-size="34"></text>
+    <rect class="shell" x="70" y="94" width="180" height="48" rx="24"/>
+    <clipPath id="win"><rect x="76" y="99" width="168" height="38" rx="19"/></clipPath>
+    <g clip-path="url(#win)"><rect x="76" y="99" width="168" height="38" fill="#dfe7e4"/>
+      <circle class="wound" id="w1" cx="102" cy="118" r="44" fill="#4a3429"/><circle class="wound" id="w2" cx="218" cy="118" r="16" fill="#4a3429"/></g>
+    <g class="reel"><circle cx="102" cy="118" r="13" fill="#fff"/><path d="M102 107v6M102 123v6M91 118h6M107 118h6" stroke="#14211f" stroke-width="3"/></g>
+    <g class="reel"><circle cx="218" cy="118" r="13" fill="#fff"/><path d="M218 107v6M218 123v6M207 118h6M223 118h6" stroke="#14211f" stroke-width="3"/></g>
+    <path class="foot" d="M62 204l10-40h176l10 40z"/>
+    <g fill="#fff" opacity=".75"><circle cx="104" cy="186" r="5"/><circle cx="216" cy="186" r="5"/><circle cx="14" cy="192" r="3"/><circle cx="306" cy="192" r="3"/></g>
+  </svg>
+  <section id="step" aria-live="polite"></section>
+</main>
+
+<footer class="bar" id="bar"><div><span class="sum"><small>المجموع</small><b id="total"></b></span><button class="go" id="go" type="button"></button></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const OCC = {
+  grad:    { label: 'تخرّج', note: 'للي تعب ووصل', color: '#1f4e8c', who: { m: 'خريج', f: 'خريجة' },
+             ideas: ['وش تخصصه ومن أي جامعة؟', 'موقف صعب مر فيه وعدّاه', 'مين أكثر أحد فرح له؟'] },
+  baby:    { label: 'مولود جديد', note: 'أول أغنية في حياته', color: '#0b6f6a', who: { m: 'ولد', f: 'بنت' },
+             ideas: ['أسماء الأم والأب', 'على مين سمّيتوه؟', 'وش تتمنون له؟'] },
+  wedding: { label: 'زواج', note: 'باسم المعرس والعروس', color: '#9c2743',
+             ideas: ['اسم العائلتين', 'متى الزواج؟', 'أحد تبون نذكره، مثل الأم أو الأب؟'] },
+};
+const STYLE = {
+  music: { label: 'مع موسيقى', note: 'أغنية كاملة' },
+  vocal: { label: 'بدون موسيقى', note: 'صوت وإيقاع فقط' },
+};
+const STEPS = ['occ', 'name', 'style', 'story', 'extras', 'review'];
+const KEY = 'song-quiz';
+
+let a = { occ: '', who: '', name: '', name2: '', style: '', story: '', extras: [], buyer: '' };
+try { Object.assign(a, JSON.parse(sessionStorage.getItem(KEY))); } catch {}
+if (!OCC[a.occ]) a.occ = '';
+let i = 0;
+
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch {} };
+const title = () => a.occ === 'wedding' ? [a.name, a.name2].map(s => s.trim()).filter(Boolean).join(' و') : a.name.trim();
+const picked = () => CONFIG.extras.filter(x => a.extras.includes(x.id));
+const delivery = () => picked().find(x => x.delivery)?.delivery || CONFIG.delivery;
+const arrives = () => new Date(Date.now() + parseInt(delivery().match(/\d+/)) * 36e5)
+  .toLocaleString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', hour: 'numeric' });
+const total = () => picked().reduce((s, x) => s + x.price, CONFIG.basePrice);
+
+/* يرجع نص الخطأ، أو فاضي إذا الخطوة مكتملة */
+function problem(step) {
+  if (step === 'occ' && !a.occ) return 'اختر المناسبة.';
+  if (step === 'name') {
+    if (!a.name.trim()) return a.occ === 'wedding' ? 'اكتب اسم المعرس.' : 'اكتب الاسم.';
+    if (a.occ === 'wedding' && !a.name2.trim()) return 'اكتب اسم العروس.';
+    if (OCC[a.occ].who && !a.who) return `حدد: ${OCC[a.occ].who.m} أو ${OCC[a.occ].who.f}.`;
+  }
+  if (step === 'style' && !a.style) return 'اختر شكل الأغنية.';
+  if (step === 'review' && !a.buyer.trim()) return 'اكتب اسمك.';
+  return '';
+}
+
+const opt = (group, val, o, on, cls = '') =>
+  `<button type="button" class="spine ${cls}" data-g="${group}" data-v="${val}" aria-pressed="${on}" ${o.color ? `style="--c:${o.color}"` : ''}>
+    <span><b>${esc(o.label || o.name)}</b>${o.note ? `<small>${esc(o.note)}</small>` : ''}</span>
+    <span class="end">${o.price ? `+${o.price} ريال` : ''}</span></button>`;
+const field = (id, label, attrs = '') =>
+  `<div class="field"><label for="${id}">${label}</label><input id="${id}" data-k="${id}" value="${esc(a[id])}" maxlength="30" ${attrs}></div>`;
+const head = (h, s) => `<h1 tabindex="-1">${esc(h)}</h1><p class="sub">${esc(s)}</p>`;
+
+const sample = () => CONFIG.samples[a.occ]
+  ? `<p class="sub hear">اسمع عينة ${OCC[a.occ].label}</p><audio controls preload="none" src="${esc(CONFIG.samples[a.occ])}"></audio>` : '';
+
+const VIEW = {
+  occ: () => head('أغنية باسم اللي تحبه. وش المناسبة؟', `كلمات ولحن وغناء بالاسم، بـ${CONFIG.basePrice} ريال.`)
+    + `<div class="list">${Object.entries(OCC).map(([k, o]) => opt('occ', k, o, a.occ === k, 'big')).join('')}</div>`,
+
+  name() {
+    const o = OCC[a.occ];
+    return head(o.who ? 'وش الاسم اللي نغنّيه؟' : 'وش أسماء العرسان؟', 'اكتبه مثل ما تنطقونه، وحط التشكيل لو فيه لبس.')
+      + (o.who ? field('name', 'الاسم', 'autocomplete="off"')
+          + `<div class="two">${Object.entries(o.who).map(([k, l]) => opt('who', k, { label: l }, a.who === k)).join('')}</div>`
+        : field('name', 'اسم المعرس', 'autocomplete="off"') + field('name2', 'اسم العروس', 'autocomplete="off"'))
+      + sample();
+  },
+
+  style: () => head('كيف تبي الأغنية؟', 'السعر نفسه للاثنين.')
+    + `<div class="list">${Object.entries(STYLE).map(([k, o]) => opt('style', k, o, a.style === k)).join('')}</div>` + sample(),
+
+  story: () => head(`احكِ لنا عن ${title()}`, 'اختياري، وكل تفصيلة تخلي الكلمات أقرب لكم.')
+    + `<ul class="ideas">${OCC[a.occ].ideas.map(t => `<li>${t}</li>`).join('')}</ul>
+       <label for="story">التفاصيل</label><textarea id="story" data-k="story" maxlength="700">${esc(a.story)}</textarea>` + sample(),
+
+  extras: () => head('تبي تزيد شي على الأغنية؟', 'كلها اختيارية، وتقدر تكمل بدونها.')
+    + `<div class="list">${CONFIG.extras.map(x => opt('extras', x.id, x, a.extras.includes(x.id))).join('')}</div>`,
+
+  review: () => head(`طلبك: أغنية ${title()}`, `${OCC[a.occ].label}، ${STYLE[a.style].label}.`)
+    + `<dl class="bill"><div><dt>الأغنية</dt><dd>${CONFIG.basePrice} ريال</dd></div>
+       ${picked().map(x => `<div><dt>${esc(x.name)}</dt><dd>${x.price} ريال</dd></div>`).join('')}
+       <div><dt>المجموع</dt><dd>${total()} ريال</dd></div></dl>`
+    + field('buyer', 'اسمك أنت', 'autocomplete="given-name"')
+    + `<p class="facts">نجهزها ${esc(delivery())} من الدفع. لو دفعت الحين، توصلك قبل ${arrives()}. ${esc(CONFIG.promise)}</p>`,
+};
+
+function label() {
+  const s = STEPS[i], t = title();
+  if (s === 'review') return 'أرسل الطلب على واتساب';
+  if (s === 'story' && !a.story.trim()) return 'تخطّي';
+  if (s === 'name' && a.name.trim()) return a.occ === 'wedding' ? 'سجّل الاسمين' : `سجّل اسم ${a.name.trim()}`;
+  if (s === 'extras') return 'شف طلبك';
+  return 'التالي';
+}
+
+function cassette() {
+  const t = title();
+  document.body.dataset.occ = a.occ;
+  $('tName').textContent = t || 'اكتب الاسم';
+  $('tName').style.opacity = t ? 1 : .45;
+  $('tName').setAttribute('font-size', Math.max(13, Math.min(34, 520 / Math.max(t.length, 1))));
+  const p = i / (STEPS.length - 1);
+  $('w1').setAttribute('r', 44 - 28 * p);
+  $('w2').setAttribute('r', 16 + 28 * p);
+  document.querySelectorAll('.reel').forEach(r => r.style.transform = `rotate(${-i * 150}deg)`);
+  $('total').textContent = `${total()} ريال`;
+  $('go').textContent = label();
+}
+
+function render(focus) {
+  // لا نفتح خطوة قبل ما تكتمل اللي قبلها
+  for (let k = 0; k < i; k++) if (problem(STEPS[k])) { i = k; break; }
+  const s = STEPS[i];
+  $('step').innerHTML = VIEW[s]() + '<p class="err" id="err" role="alert" hidden></p>';
+  $('back').hidden = i === 0;
+  $('bar').hidden = (s === 'occ' || s === 'style') && !!problem(s);
+  $('count').textContent = `${i + 1} من ${STEPS.length}`;
+  cassette();
+  if (focus) { scrollTo(0, 0); $('step').querySelector('h1').focus({ preventScroll: true }); }
+}
+
+function message() {
+  return [`السلام عليكم، أبي أطلب أغنية من ${CONFIG.brand}`, '',
+    `المناسبة: ${OCC[a.occ].label}`,
+    `الاسم: ${title()}${OCC[a.occ].who ? ` (${OCC[a.occ].who[a.who]})` : ''}`,
+    `الشكل: ${STYLE[a.style].label}`,
+    a.story.trim() && `التفاصيل: ${a.story.trim()}`,
+    picked().length && `الإضافات: ${picked().map(x => x.name).join('، ')}`,
+    `التسليم: ${delivery()} من الدفع`,
+    `المجموع: ${total()} ريال`, '', `اسمي: ${a.buyer.trim()}`].filter(l => l !== false && l !== 0).join('\n');
+}
+
+function next() {
+  const err = problem(STEPS[i]);
+  if (err) { $('err').textContent = err; $('err').hidden = false; $('err').scrollIntoView({ block: 'center' }); return; }
+  if (STEPS[i] === 'review') { location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message())}`; return; }
+  history.pushState({ i: ++i }, '');
+  render(true);
+}
+
+$('step').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const { g, v } = b.dataset;
+  if (g === 'extras') a.extras = a.extras.includes(v) ? a.extras.filter(x => x !== v) : [...a.extras, v];
+  else { if (g === 'occ' && a.occ !== v) { a.who = ''; a.name2 = ''; } a[g] = v; }
+  save();
+  if (g === 'occ' || g === 'style') return next();
+  $('step').querySelectorAll(`[data-g=${g}]`).forEach(x =>
+    x.setAttribute('aria-pressed', g === 'extras' ? a.extras.includes(x.dataset.v) : x.dataset.v === v));
+  $('err').hidden = true;
+  cassette();
+});
+$('step').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  a[k] = e.target.value; save(); $('err').hidden = true; cassette();
+});
+$('step').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') next(); });
+$('go').addEventListener('click', next);
+$('back').addEventListener('click', () => history.back());
+addEventListener('popstate', e => { i = e.state?.i || 0; render(true); });
+
+$('brand').textContent = CONFIG.brand;
+$('test').hidden = !!CONFIG.whatsapp;
+i = history.state?.i || 0;
+render();
+</script>
+</body>
+</html>
