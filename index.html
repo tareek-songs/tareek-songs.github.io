@@ -13,7 +13,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Baloo+Bhaijaan+2:wght@700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=Reem+Kufi:wght@700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script>
 /* ============ عدّل هنا فقط ============ */
@@ -39,7 +39,7 @@ const CONFIG = {
 <style>
 :root{
   --tape:#3a4a47; --ink:#14211f; --muted:#50615d; --bg:#e4ebe9; --card:#fff; --line:#bccac6; --sun:#f2b233;
-  --hand:"Baloo Bhaijaan 2","Readex Pro",sans-serif; --logo:"Aref Ruqaa",serif; --ui:"Readex Pro",system-ui,sans-serif;
+  --hand:"Alexandria","Readex Pro",sans-serif; --logo:"Reem Kufi",sans-serif; --ui:"Readex Pro",system-ui,sans-serif;
 }
 [data-occ=grad]{--tape:#1f4e8c} [data-occ=baby]{--tape:#0b6f6a} [data-occ=wedding]{--tape:#8a5a12} [data-occ=love]{--tape:#9c2743} [data-occ=birthday]{--tape:#b4481e} [data-occ=gift]{--tape:#2f3e3b}
 *{box-sizing:border-box}
@@ -68,7 +68,7 @@ main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:0 16px 24px;display
 .wound{transition:r .9s cubic-bezier(.3,.7,.2,1)}
 .hand{font-family:var(--hand);font-weight:700;fill:var(--ink)}
 
-h1{font-size:24px;line-height:1.45;font-weight:600;margin:0 0 4px;text-wrap:balance}
+h1{font-size:21px;line-height:1.45;font-weight:600;margin:0 0 4px;text-wrap:balance}
 .sub{margin:0 0 16px;color:var(--muted)}
 .list{display:grid;gap:10px}
 
@@ -79,7 +79,7 @@ h1{font-size:24px;line-height:1.45;font-weight:600;margin:0 0 4px;text-wrap:bala
 .spine small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
 .spine>span{padding:9px 0}
 .spine .end{font-weight:600;white-space:nowrap}
-.spine.big b{font:700 25px/1.5 var(--hand)}
+.spine.big b{font:700 20px/1.5 var(--hand)}
 .spine[aria-pressed=true]{border-color:var(--c,var(--tape));box-shadow:inset 0 0 0 1.5px var(--c,var(--tape))}
 .spine[aria-pressed=true] .end::before{content:"✓ "}
 @media(hover:hover){.spine:hover{border-color:var(--c,var(--tape))}}
@@ -124,15 +124,15 @@ audio{width:100%;margin-top:8px}
 }
 /* البداية */
 .start{background:var(--sun)}
-.start .brand{font:700 34px/1.2 var(--logo)}
+.start .brand{font:700 28px/1.2 var(--logo)}
 .start main{flex:none;padding-bottom:20px}
 .start .cassette{width:min(72vw,300px);transform:rotate(-4deg)}
-.start h1{font:700 44px/1.35 var(--hand);text-align:center;margin:0}
+.start h1{font:700 31px/1.4 var(--hand);text-align:center;margin:0}
 .start .sub{text-align:center;color:var(--ink);margin:0 0 14px}
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .who button{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:10px 4px 6px;transition:transform .15s,background .15s}
 .who svg{display:block;width:min(100%,104px);margin:0 auto}
-.who b{display:block;font:700 27px/1.4 var(--hand)}
+.who b{display:block;font:600 21px/1.4 var(--hand)}
 .who button[aria-pressed=true]{background:#fdf0d2}
 .who button:active{transform:scale(.97)}
 @media(hover:hover){.who button:hover{transform:translateY(-4px)}}
@@ -144,14 +144,14 @@ audio{width:100%;margin-top:8px}
 .ribbon{background:#4a3429;color:#fdf0d2;overflow:hidden;transform:rotate(-2deg) scale(1.03);border-block:5px solid #35241c}
 #intro{overflow:hidden;padding-top:calc(8px + 2vw)}
 .ribbon div{display:flex;width:max-content;animation:run 38s linear infinite}
-.ribbon span{font:700 23px/1.3 var(--hand);padding:12px 24px;white-space:nowrap}
+.ribbon span{font:600 18px/1.3 var(--hand);padding:12px 24px;white-space:nowrap}
 @keyframes run{to{transform:translateX(50%)}}
 .how{background:var(--bg);padding:34px 16px 44px;margin-top:calc(14px + 2vw)}
 .how>*{max-width:948px;margin-inline:auto}
-.how h2{font:700 34px/1.4 var(--hand);margin-block:0 8px}
+.how h2{font:700 25px/1.4 var(--hand);margin-block:0 8px}
 .how ol{list-style:none;padding:0;margin-block:0 18px;display:grid;gap:0}
 .how li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1.5px solid var(--line)}
-.how li i{font:700 34px/1 var(--hand);color:#9c2743;width:26px;flex:none}
+.how li i{font:700 26px/1 var(--hand);color:#9c2743;width:26px;flex:none}
 .how p{margin-block:0;font-weight:500}
 @media(min-width:820px){
   .start main{padding:36px 16px 44px;align-items:center}
